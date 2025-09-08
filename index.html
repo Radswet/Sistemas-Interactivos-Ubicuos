@@ -10,29 +10,21 @@
     <script src="https://app.protobject.com/framework/p.js"></script>
     <script src="config.js"></script>
     
-    <h1 style="font-family:sans-serif; text-align:center; margin-top:20px">This is the lamp</h1>
+    <h1 style="font-family:sans-serif; text-align:center; margin-top:20px">This is prototype</h1>
     <script>
-      // This file, index.html, defines a lamp.
-      // An instance of the lamp is created with the specified dimensions and position.
-      const lamp = new Protobject.Lamp({
-        width: "calc(100% - 160px)", // Lamp width
-        height: "calc(100% - 160px)", // Lamp height
-        top: "80px", // Position from the top
-        left: "80px", // Position from the left
-        zIndex: 5,
-        borderRadius: "20px"
-      });
+     Protobject.Aruco.start(200, 0);
 
-      // Event triggered when a message is received.
-      // If the received message is 'true', the lamp turns on with red light.
-      // If the message is 'false', the lamp turns off.
-      Protobject.Core.onReceived(function (message) {
-        if (message) {
-          lamp.setColor({ r: 0, g: 255, b: 0 }); // Green light (RGB: 0, 255, 0)
-        } else {
-          lamp.setColor({ r: 0, g: 0, b: 0 }); // Off (RGB: 0, 0, 0)
+      Protobject.Aruco.onData((data) => {
+        //console.log("Marker Data: ", data);
+        if(data["1"]){
+          console.log("test de codigo 1");
+        }
+        if(data["2"]){
+          console.log("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.");
         }
       });
+      Protobject.Aruco.showPreview({ top: 50, left: 50, width: 640, height: 480 });
+
     </script>
   </body>
   <style>

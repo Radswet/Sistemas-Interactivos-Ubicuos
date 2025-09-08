@@ -2,8 +2,8 @@ Protobject.setProduction(true)
 Protobject.initialize(
 [
   { 
-    name: "Button",
-    page: "button.html",
+    name: "Camera",
+    page: "camera.html",
     debug: "local",
   },
   { 
